@@ -5,7 +5,7 @@
 
 void help_system_utilities_menu(void)
 {
-    display_header("Help: System Utilities, Telemetry & Serialization");
+    display_header("Help: System Utilities & Telemetry");
 
     printf("--- TELEMETRY & MEMORY PROFILER ENGINE ---\n\n");
     printf("1. SORTING TELEMETRY DASHBOARD\n");
@@ -19,14 +19,6 @@ void help_system_utilities_menu(void)
     printf("   Intercepts malloc/free allocations to audit heap usage and detect memory leaks.\n");
     printf("   - Features: Active allocation tracking, byte leakage alerts, pointer\n"
            "     inspection.\n\n");
-
-    printf("--- STATE SERIALIZATION & BINARY DISK PERSISTENCE ---\n\n");
-    printf("STATE SERIALIZATION & DESERIALIZATION\n");
-    printf("CONCEPT:\n");
-    printf("   Serializes live in-memory data structures (BST, AVL Trees, Graphs) to binary\n");
-    printf("   payload files on disk and restores exact state during application execution.\n");
-    printf("   - Supported Structures: Binary Search Trees, AVL Trees, Weighted Graphs.\n");
-    printf("   - Data Integrity: Checksum-verified binary payloads.\n\n");
 
     printf("--- DEVELOPER DIAGNOSTICS (FUZZING, BIG-O, EXPORTER) ---\n\n");
     printf("1. STOCHASTIC FUZZ TESTING ENGINE\n");

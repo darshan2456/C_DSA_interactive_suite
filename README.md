@@ -134,7 +134,7 @@ If any test fails or Valgrind detects a memory error, the CI job fails automatic
 
 The **C DSA Interactive Suite** is organized into a modular four-tier architecture:
 - **UI & Driver Layer**: `src/main.c` (CLI prompt driver & command flag parser), `tui/tui.c` (Ncurses/ANSI dual-pane visualizer dashboard), and `src/utils/algorithm_search.c` (live search index).
-- **Telemetry & Utility Layer**: Live Step-Debugger (`features/debugger/`), Memory Profiler (`features/memory_inspector/`), File & Source Exporters (`features/file_exporter/`), State Serialization (`features/serialization/`), and Big-O Verifier & Benchmark Suites (`features/bigo_verifier/`, `features/benchmark/`).
+- **Telemetry & Utility Layer**: Live Step-Debugger (`features/debugger/`), Memory Profiler (`features/memory_inspector/`), File & Source Exporters (`features/file_exporter/`), and Big-O Verifier & Benchmark Suites (`features/bigo_verifier/`, `features/benchmark/`).
 - **Core Library Engine (`libdsa_lib.a`)**: Static C library housing all dynamic data structures, standard/spatial trees, graph algorithms, dynamic programming solvers, probabilistic data structures, OS/hardware simulators, and error correction/bit operations.
 
 ```mermaid
@@ -149,7 +149,6 @@ flowchart TD
         Debugger["features/debugger (Step Debugger & Telemetry Bridge)"]
         Inspector["features/memory_inspector (Live Heap Memory Map)"]
         Exporter["features/file_exporter (Source & State Exporters)"]
-        Serializer["features/serialization (File State Persistence)"]
         Verifier["features/bigo_verifier (Empirical Big-O Analysis)"]
         Bench["features/benchmark (Multi-Algorithm Stress Tests)"]
     end
@@ -434,7 +433,6 @@ This suite includes over **100+ interactive, memory-audited data structures and 
 | :--- | :--- | :--- |
 | **Sorting Telemetry Dashboard** | Performance Audit | Real-time comparative execution metrics, comparison counters, and swap timers. |
 | **Memory Inspector & Profiler** | Memory Audit | Dynamic heap allocation tracking, pointer inspection, and leak detection. |
-| **State Serialization Engine** | Persistence | Binary payload serialization & deserialization for BST, AVL, and Graph structures. |
 | **Interactive Algorithm Finder** | Quick Search | Fast case-insensitive keyword search engine mapping all suite algorithms. |
 
 ---

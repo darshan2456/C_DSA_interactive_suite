@@ -103,7 +103,7 @@ void help_backtracking_menu(void);
 void help_advanced_graph_algorithms_menu(void);
 
 /**
- * @brief Sub-menu for Telemetry, Memory Inspector & State Serialization help.
+ * @brief Sub-menu for Telemetry, Memory Inspector & System Utilities help.
  */
 void help_system_utilities_menu(void);
 
