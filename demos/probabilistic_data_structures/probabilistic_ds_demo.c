@@ -43,5 +43,9 @@ void probabilistic_ds_demo(void)
                 hyperloglog_demo();
                 break;
         }
+
+        printf("\nPress ENTER to return to the Probabilistic Data Structures menu...");
+        fflush(stdout);
+        press_enter_to_continue();
     }
 }
