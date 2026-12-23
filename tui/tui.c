@@ -48,6 +48,7 @@ typedef void WINDOW;
 #include "serialization_demo.h"
 #include "sll.h"
 #include "sorting_algorithms_n2.h"
+#include "spatial_indexing_demo.h"
 #include "stack.h"
 #include "step_debugger.h"
 #include "string_algorithms.h"
@@ -58,9 +59,6 @@ typedef void WINDOW;
 void bloom_filter_demo(void);
 void count_min_sketch_demo(void);
 void hyperloglog_demo(void);
-void kd_tree_demo(void);
-void quadtree_demo(void);
-void rtree_demo(void);
 typedef void (*demo_fn)(void);
 
 // for non void return type demos
