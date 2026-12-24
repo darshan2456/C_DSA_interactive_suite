@@ -5,16 +5,10 @@
 
 void help_system_utilities_menu(void)
 {
-    display_header("Help: System Utilities, Telemetry & Serialization");
+    display_header("Help: System Utilities & Serialization");
 
-    printf("--- TELEMETRY & MEMORY PROFILER ENGINE ---\n\n");
-    printf("1. SORTING TELEMETRY DASHBOARD\n");
-    printf("CONCEPT:\n");
-    printf("   Tracks real-time algorithmic operations, comparisons, swaps, and execution\n"
-           "   timers.\n");
-    printf("   - Features: Real-time swap counters, time-series metrics, comparative\n"
-           "     dashboards.\n\n");
-    printf("2. MEMORY INSPECTOR & PROFILER\n");
+    printf("--- MEMORY PROFILER ENGINE ---\n\n");
+    printf("MEMORY INSPECTOR & PROFILER\n");
     printf("CONCEPT:\n");
     printf("   Intercepts malloc/free allocations to audit heap usage and detect memory leaks.\n");
     printf("   - Features: Active allocation tracking, byte leakage alerts, pointer\n"

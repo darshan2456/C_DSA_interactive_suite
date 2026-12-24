@@ -432,7 +432,6 @@ This suite includes over **100+ interactive, memory-audited data structures and 
 ### 19. System Utilities & Algorithm Finder (Menu Options 17, 19)
 | Utility Feature | Category | Description |
 | :--- | :--- | :--- |
-| **Sorting Telemetry Dashboard** | Performance Audit | Real-time comparative execution metrics, comparison counters, and swap timers. |
 | **Memory Inspector & Profiler** | Memory Audit | Dynamic heap allocation tracking, pointer inspection, and leak detection. |
 | **State Serialization Engine** | Persistence | Binary payload serialization & deserialization for BST, AVL, and Graph structures. |
 | **Interactive Algorithm Finder** | Quick Search | Fast case-insensitive keyword search engine mapping all suite algorithms. |
