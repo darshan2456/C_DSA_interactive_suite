@@ -1,0 +1,6 @@
+ignore:
+  - "demos/**"
+  - "features/**"
+  - "fuzzy_tests/**"
+  - "tests/**"
+  - "tui/**"
