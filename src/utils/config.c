@@ -2,8 +2,6 @@
 #include "cross_platform_timer.h"
 #include "display_header.h"
 #include "safe_input.h"
-#include "step_debugger.h"
-#include "telemetry.h"
 #include <stdio.h>
 
 #include <unistd.h>
@@ -39,16 +37,6 @@ int get_paused(void)
 {
     return paused;
 }
-
-#if defined(__GNUC__) || defined(__clang__)
-__attribute__((weak)) void algorithm_step_hook(const char* event_msg)
-{
-    if (is_telemetry_enabled() && event_msg != NULL)
-    {
-        telemetry_log_step(NULL, 0, event_msg);
-    }
-}
-#endif
 
 void set_animation_speed(int choice)
 {
@@ -154,23 +142,3 @@ int is_instant(void)
 }
 
 void init_windows_console(void) {}
-
-void set_telemetry_trace_enabled(int enabled)
-{
-    set_telemetry_enabled(enabled ? true : false);
-}
-
-int is_telemetry_trace_enabled(void)
-{
-    return is_telemetry_enabled() ? 1 : 0;
-}
-
-void set_telemetry_trace_filepath(const char* filepath)
-{
-    set_telemetry_filepath(filepath);
-}
-
-const char* get_telemetry_trace_filepath(void)
-{
-    return get_telemetry_filepath();
-}

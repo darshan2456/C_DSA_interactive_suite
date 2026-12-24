@@ -64,7 +64,6 @@ set(SRC_DIRS
     demos/process_synchronization
     demos/compression
     demos/cache_simulator
-    features/telemetry
     features/serialization
     features/dp_visualizer
     features/memory_inspector
