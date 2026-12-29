@@ -1,5 +1,6 @@
 .git
 .github
+build/
 object_files/
 test_binaries/
 *.o
