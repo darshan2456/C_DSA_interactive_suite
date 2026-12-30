@@ -15,12 +15,17 @@ int safe_input_int(int* input, const char* prompt, int min_val, int max_val)
 
     int c;
     char buffer[INPUT_BUFFER_SIZE]; // Buffer to read raw user input as a string first
-
+    int is_retry = 0;
     while (1)
     {
         if (prompt)
         {
             printf("%s", prompt);
+            fflush(stdout);
+        }
+        else if (is_retry)
+        {
+            printf("Now enter a number (%d to %d, or '-1' to exit) :- ", min_val, max_val);
             fflush(stdout);
         }
 
@@ -49,7 +54,8 @@ int safe_input_int(int* input, const char* prompt, int min_val, int max_val)
         if (strcmp(buffer, "help") == 0)
         {
             launch_help_page(); // Summon the manual
-            continue;           // Reprint the exact same prompt seamlessly!
+            is_retry = 1;
+            continue; // Reprint the exact same prompt seamlessly!
         }
 
         int value;
@@ -71,9 +77,12 @@ int safe_input_int(int* input, const char* prompt, int min_val, int max_val)
             }
             printf("Invalid input. Only enter numerical values.\n");
             printf("press 'ENTER' to try again :- ");
+            fflush(stdout);
+
             // Clear rest of the line
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
+            is_retry = 1;
             continue;
         }
 
@@ -86,9 +95,11 @@ int safe_input_int(int* input, const char* prompt, int min_val, int max_val)
         {
             printf("only enter values between %d and %d.\n", min_val, max_val);
             printf("press 'ENTER' to try again :- ");
+            fflush(stdout);
             // Pause so they can read the error
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
+            is_retry = 1;
             continue;
         }
 
