@@ -16,8 +16,8 @@ bool quadratic_probing_insert(int arr[], int length_of_array, int value, bool sh
     {
         int index = (int)(((long long)base + (long long)i * i) % length_of_array);
         if (show_steps)
-            printf("  Probe %d: (%d + %d * %d) %% %d = %d [%s]\n", i, base, i, i,
-                   length_of_array, index, arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
+            printf("  Probe %d: (%d + %d * %d) %% %d = %d [%s]\n", i, base, i, i, length_of_array,
+                   index, arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
         if (arr[index] == HASH_EMPTY_SLOT)
         {
             arr[index] = value;
@@ -37,8 +37,8 @@ int quadratic_probing_search(int arr[], int length_of_array, int search_val, boo
     {
         int index = (int)(((long long)base + (long long)i * i) % length_of_array);
         if (show_steps)
-            printf("  Probe %d: (%d + %d * %d) %% %d = %d [%s]\n", i, base, i, i,
-                   length_of_array, index, arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
+            printf("  Probe %d: (%d + %d * %d) %% %d = %d [%s]\n", i, base, i, i, length_of_array,
+                   index, arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
         if (arr[index] == search_val && arr[index] != HASH_EMPTY_SLOT)
             return index;
         if (arr[index] == HASH_EMPTY_SLOT)

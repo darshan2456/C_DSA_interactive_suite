@@ -57,12 +57,13 @@ int hash_function(int value, int length_of_array, bool show_steps)
         printf("  Table size (length)       : %d\n", length_of_array);
         printf("  Hash multiplier           : %d\n", next_prime_no);
         printf("  Step 1 (value + 1)        : %d + 1 = %lld\n", value, incremented);
-        printf("  Step 2 (multiply)        : %lld * %d = %lld\n", incremented, next_prime_no, product);
-        printf("  Step 3 (modulo table size): %lld %% %d = %d\n", product, length_of_array, raw_hash);
+        printf("  Step 2 (multiply)        : %lld * %d = %lld\n", incremented, next_prime_no,
+               product);
+        printf("  Step 3 (modulo table size): %lld %% %d = %d\n", product, length_of_array,
+               raw_hash);
         if (raw_hash < 0)
         {
-            printf("  Step 4 (adjust negative)  : %d + %d = %d\n", raw_hash, length_of_array,
-                   hash);
+            printf("  Step 4 (adjust negative)  : %d + %d = %d\n", raw_hash, length_of_array, hash);
         }
         printf("  Final hash index          : %d\n", hash);
         printf("---------------------------\n");
@@ -80,8 +81,8 @@ bool linear_probing_insert(int arr[], int length_of_array, int value, bool show_
     {
         int index = (int)(((long long)base + i) % length_of_array);
         if (show_steps)
-            printf("  Probe %d: (%d + %d) %% %d = %d [%s]\n", i, base, i,
-                   length_of_array, index, arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
+            printf("  Probe %d: (%d + %d) %% %d = %d [%s]\n", i, base, i, length_of_array, index,
+                   arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
         if (arr[index] == HASH_EMPTY_SLOT)
         {
             arr[index] = value;
@@ -101,8 +102,8 @@ int linear_probing_search(int arr[], int length_of_array, int search_val, bool s
     {
         int index = (int)(((long long)base + i) % length_of_array);
         if (show_steps)
-            printf("  Probe %d: (%d + %d) %% %d = %d [%s]\n", i, base, i,
-                   length_of_array, index, arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
+            printf("  Probe %d: (%d + %d) %% %d = %d [%s]\n", i, base, i, length_of_array, index,
+                   arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
         if (arr[index] == search_val && arr[index] != HASH_EMPTY_SLOT)
             return index;
         if (arr[index] == HASH_EMPTY_SLOT)

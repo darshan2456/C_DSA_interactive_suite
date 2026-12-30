@@ -36,7 +36,8 @@ void linear_probing_demo(void)
         while (1)
         {
             int value_status = safe_input_int(
-                &value, "\nenter a value between 1 and 1000 (enter '-1' to search elements):- ", 1, 1000);
+                &value, "\nenter a value between 1 and 1000 (enter '-1' to search elements):- ", 1,
+                1000);
 
             if (value_status == INPUT_EXIT_SIGNAL)
             {
@@ -64,7 +65,8 @@ void linear_probing_demo(void)
         {
             int search_val;
             int search_status = safe_input_int(
-                &search_val, "\nenter a value to search in the hash table (enter '-1' to exit):- ", 1, 1000);
+                &search_val, "\nenter a value to search in the hash table (enter '-1' to exit):- ",
+                1, 1000);
 
             if (search_status == INPUT_EXIT_SIGNAL)
             {

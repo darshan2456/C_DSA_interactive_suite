@@ -23,10 +23,10 @@ int main(void)
         }
     }
 
-    bool (*insert[])(int[], int, int, bool) = {
-        linear_probing_insert, quadratic_probing_insert, double_hashing_insert};
-    int (*search[])(int[], int, int, bool) = {
-        linear_probing_search, quadratic_probing_search, double_hashing_search};
+    bool (*insert[])(int[], int, int, bool) = {linear_probing_insert, quadratic_probing_insert,
+                                               double_hashing_insert};
+    int (*search[])(int[], int, int, bool) = {linear_probing_search, quadratic_probing_search,
+                                              double_hashing_search};
     for (unsigned method = 0; method < sizeof(insert) / sizeof(insert[0]); ++method)
     {
         int quiet[5] = {0}, visible[5] = {0};
