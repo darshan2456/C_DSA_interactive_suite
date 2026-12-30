@@ -36,8 +36,7 @@ void quadratic_probing_demo(void)
         while (1)
         {
             int value_status = safe_input_int(
-                &value, "\nenter a value between 0 and 1000 (enter '-1' to search elements):- ", 0,
-                1000);
+                &value, "\nenter a value between 1 and 1000 (enter '-1' to search elements):- ", 1, 1000);
 
             if (value_status == INPUT_EXIT_SIGNAL)
             {
@@ -48,7 +47,8 @@ void quadratic_probing_demo(void)
                 continue;
             }
 
-            if (quadratic_probing_insert(arr, length_of_array, value))
+            hash_function(value, length_of_array, true);
+            if (quadratic_probing_insert(arr, length_of_array, value, true))
             {
                 print_array(arr, length_of_array);
             }
@@ -66,7 +66,7 @@ void quadratic_probing_demo(void)
 
             int search_status = safe_input_int(
                 &search_value,
-                "\nenter a value to search in the hash table (enter '-1' to exit):- ", 0, 1000);
+                "\nenter a value to search in the hash table (enter '-1' to exit):- ", 1, 1000);
 
             if (search_status == INPUT_EXIT_SIGNAL)
             {
@@ -79,7 +79,8 @@ void quadratic_probing_demo(void)
                 continue;
             }
 
-            int found_index = quadratic_probing_search(arr, length_of_array, search_value);
+            hash_function(search_value, length_of_array, true);
+            int found_index = quadratic_probing_search(arr, length_of_array, search_value, true);
             bool found = (found_index != -1);
 
             if (found)

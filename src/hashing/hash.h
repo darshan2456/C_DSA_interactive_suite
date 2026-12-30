@@ -10,20 +10,20 @@
 #define HASH_EMPTY_SLOT 0
 
 void linear_probing_demo(void);
-bool linear_probing_insert(int arr[], int length_of_array, int value);
-int linear_probing_search(int arr[], int length_of_array, int search_val);
+bool linear_probing_insert(int arr[], int length_of_array, int value, bool show_steps);
+int linear_probing_search(int arr[], int length_of_array, int search_val, bool show_steps);
 void hashing_algorithms_demo(void);
-int hash_function(int value, int length_of_array);
+int hash_function(int value, int length_of_array, bool show_steps);
 void separate_chaining_demo(void);
 int separate_chaining_insert(Node* table[], int length_of_array, int value);
 int separate_chaining_search(Node* table[], int length_of_array, int search_val);
 int separate_chaining_delete(Node* table[], int length_of_array, int value);
 void quadratic_probing_demo(void);
-bool quadratic_probing_insert(int arr[], int length_of_array, int value);
-int quadratic_probing_search(int arr[], int length_of_array, int search_val);
+bool quadratic_probing_insert(int arr[], int length_of_array, int value, bool show_steps);
+int quadratic_probing_search(int arr[], int length_of_array, int search_val, bool show_steps);
 void double_hashing_demo(void);
-bool double_hashing_insert(int arr[], int length_of_array, int value);
-int double_hashing_search(int arr[], int length_of_array, int search_val);
+bool double_hashing_insert(int arr[], int length_of_array, int value, bool show_steps);
+int double_hashing_search(int arr[], int length_of_array, int search_val, bool show_steps);
 
 static const unsigned char PRIMES[] = {
     0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1,
