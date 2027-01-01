@@ -41,8 +41,8 @@ void test_export_file_pair(void)
 {
     char c_path[512] = {0};
     char h_path[512] = {0};
-    bool res = export_file_pair(TEST_PROJECT_SOURCE_DIR, "sll", "sll", "./test_export", c_path,
-                                h_path);
+    bool res =
+        export_file_pair(TEST_PROJECT_SOURCE_DIR, "sll", "sll", "./test_export", c_path, h_path);
     assert(res == true);
     assert(strstr(c_path, "sll.c") != NULL);
     assert(strstr(h_path, "sll.h") != NULL);
