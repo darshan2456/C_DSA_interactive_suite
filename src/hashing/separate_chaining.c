@@ -18,7 +18,7 @@ int separate_chaining_insert(Node* table[], int length_of_array, int value)
         return 0;
     }
 
-    int hash_location = hash_function(value, length_of_array);
+    int hash_location = hash_function(value, length_of_array, false);
     if (hash_location == -1)
     {
         return 0;
@@ -35,7 +35,7 @@ int separate_chaining_search(Node* table[], int length_of_array, int search_val)
         return 0;
     }
 
-    int hash_location = hash_function(search_val, length_of_array);
+    int hash_location = hash_function(search_val, length_of_array, false);
     if (hash_location == -1)
     {
         return 0;
@@ -52,7 +52,7 @@ int separate_chaining_delete(Node* table[], int length_of_array, int value)
         return 0;
     }
 
-    int hash_location = hash_function(value, length_of_array);
+    int hash_location = hash_function(value, length_of_array, false);
     if (hash_location == -1)
     {
         return 0;

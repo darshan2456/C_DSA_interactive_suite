@@ -32,10 +32,9 @@
 #include "safe_input.h"
 #include "scll.h"
 #include "searching_algorithms.h"
-#include "serialization.h"
-#include "serialization_demo.h"
 #include "sll.h"
 #include "sorting_algorithms_n2.h"
+#include "spatial_indexing_demo.h"
 #include "stack.h"
 #include "step_debugger.h"
 #include "string_algorithms.h"
@@ -43,7 +42,6 @@
 #include "tui.h"
 
 void probabilistic_ds_demo(void);
-void spatial_indexing_demo(void);
 
 void run_legacy_menu(void)
 {
@@ -301,9 +299,8 @@ void run_legacy_menu(void)
                                        "5. Stochastic Fuzz Testing Engine\n"
                                        "6. Empirical Big-O Verifier\n"
                                        "7. Standalone File Exporter Engine\n"
-                                       "8. State Serialization & Deserialization Engine\n"
                                        "\nenter choice (\'-1\' to exit) : ",
-                                       1, 8);
+                                       1, 7);
                     if (dev_status == INPUT_EXIT_SIGNAL)
                         break;
                     if (dev_status == 0)
@@ -322,8 +319,6 @@ void run_legacy_menu(void)
                         bigo_verifier_demo();
                     else if (dev_choice == 7)
                         file_exporter_demo();
-                    else if (dev_choice == 8)
-                        serialization_demo();
                 }
                 break;
         }

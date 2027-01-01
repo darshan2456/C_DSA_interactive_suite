@@ -58,7 +58,7 @@ void launch_help_page(void)
         printf("17. Job Scheduling Help\n");
         printf("18. Backtracking Algorithms Help\n");
         printf("19. Advanced Graph Algorithms & Network Resilience Help\n");
-        printf("20. System Utilities & Serialization Help\n");
+        printf("20. System Utilities Help\n");
         printf("21. Cache Replacement Simulator Help\n");
         printf("22. Navigation, CLI Flags & General Info\n");
 

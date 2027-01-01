@@ -37,71 +37,26 @@ The codebase is structured as a reusable **DSA library**, with an interactive, c
 
 ## Build Instructions
 
-The project uses **CMake** as its build system
+The project uses **CMake** as its build system. Run the scripts from the repository root.
 
-### Requirements
+### Install dependencies
 
-(For debian users, you can run the shell script named `install.sh` from the project root and it will install all dependencies automatically, for other distro users, check the corresponding package name on your distro and install accordingly
-
-- CMake 
-- GCC (or a compatible C compiler)
-
-## TUI Requirements
-
-The Text User Interface (TUI) is built using the **Ncurses** library.
-
-### Ubuntu / Debian
-```bash
-sudo apt install libncurses5-dev libncursesw5-dev
-```
-### Fedora
-```bash
-sudo dnf install ncurses-devel
-```
-### Arch Linux
-```bash
-sudo pacman -S ncurses
-```
-
-### Build (CMake)
-
-To build the project with latest changes and run in one go, run the bash script named `run.sh` from the project root
-
-
-To execute all unit tests using CTest:
-```bash
-ctest --output-on-failure
-```
-
+`install.sh` installs the build and runtime dependencies with `apt` and supports Debian-based distributions only:
 
 ```bash
-make run 
+bash ./install.sh
 ```
-Builds only when necessary and launches the program.
 
+On other Linux distributions, install the required dependencies using your distribution's package manager or suitable alternatives. The installer uses `build-essential`, `cmake`, `valgrind`, `libncurses-dev`, and `clang-format`.
+
+### Build and run
+
+The scripts are not marked executable in the repository, so invoke them with `bash`. Create the `build` directory before running `run.sh`; the script pulls the latest changes, configures the CMake build there, and runs its generated `run` target. There is no checked-in root `Makefile`; CMake generates the build files inside `build/`.
 
 ```bash
-make test
+mkdir -p build
+bash ./run.sh
 ```
-Runs all tests and generates test binaries
-
-```bash
-make fmt
-```
-Organizes code style according to the standards defined in `.clang-format`
-
-```bash
-make valgrind
-```
-Runs Valgrind over test binaries to look for memory leaks / use after free errors
-
-
-### Clean
-
-```bash
-make clean
-```
-Removes executables and generated object/test binaries.
 
 
 ## Continuous Integration
@@ -134,7 +89,7 @@ If any test fails or Valgrind detects a memory error, the CI job fails automatic
 
 The **C DSA Interactive Suite** is organized into a modular four-tier architecture:
 - **UI & Driver Layer**: `src/main.c` (CLI prompt driver & command flag parser), `tui/tui.c` (Ncurses/ANSI dual-pane visualizer dashboard), and `src/utils/algorithm_search.c` (live search index).
-- **Telemetry & Utility Layer**: Live Step-Debugger (`features/debugger/`), Memory Profiler (`features/memory_inspector/`), File & Source Exporters (`features/file_exporter/`), State Serialization (`features/serialization/`), and Big-O Verifier & Benchmark Suites (`features/bigo_verifier/`, `features/benchmark/`).
+- **Telemetry & Utility Layer**: Live Step-Debugger (`features/debugger/`), Memory Profiler (`features/memory_inspector/`), File & Source Exporters (`features/file_exporter/`), and Big-O Verifier & Benchmark Suites (`features/bigo_verifier/`, `features/benchmark/`).
 - **Core Library Engine (`libdsa_lib.a`)**: Static C library housing all dynamic data structures, standard/spatial trees, graph algorithms, dynamic programming solvers, probabilistic data structures, OS/hardware simulators, and error correction/bit operations.
 
 ```mermaid
@@ -149,7 +104,6 @@ flowchart TD
         Debugger["features/debugger (Step Debugger & Telemetry Bridge)"]
         Inspector["features/memory_inspector (Live Heap Memory Map)"]
         Exporter["features/file_exporter (Source & State Exporters)"]
-        Serializer["features/serialization (File State Persistence)"]
         Verifier["features/bigo_verifier (Empirical Big-O Analysis)"]
         Bench["features/benchmark (Multi-Algorithm Stress Tests)"]
     end
@@ -195,41 +149,56 @@ The current build flow is:
 ```text
 Docker Container
       ↓
-   Makefile
+    CMake
       ↓
 GCC Compilation
       ↓
 dsa Executable
 ```
 
-The Docker image installs the required build tools and executes the project's Makefile, ensuring consistent builds across different operating systems.
+The Docker image installs the required build tools and executes CMake (`cmake` and `ctest`) to compile and test the project consistently across different operating systems.
 
-### Relationship Between Docker, Makefile, and CMake
+### Relationship Between Docker and CMake
 
 Each component serves a different purpose:
 
-- Docker provides a reproducible Linux build environment.
-- The Makefile defines the primary build workflow used by the project today.
-- CMakeLists.txt provides an alternative build system that can generate platform-specific build files while supporting testing and future expansion.
+- Docker provides a reproducible Ubuntu/Debian Linux build and runtime environment.
+- `CMakeLists.txt` is the project's build system, configuring `libdsa_lib.a`, the `dsa` executable, CTest unit/fuzz targets, formatting (`fmt`), and `valgrind` checks inside `build/`.
 
-These tools are complementary rather than competing solutions.
+### Docker Build & Run Commands
 
-### Docker Makefile Helper Commands
+The `Dockerfile` defines two build targets (`runtime` and `dev`). Because `dsa` is an interactive terminal application, pass `-it` to `docker run`.
 
-Helper targets have been added to the local `Makefile` to simplify building, running, and testing inside Docker:
+#### Slim Runtime Image (`runtime` target)
+Contains only the compiled `dsa` binary and the `libncurses6` runtime library:
 
-| Command | Description |
-| --- | --- |
-| `make docker-test` | Builds the `dev` stage and runs the complete unit test suite inside it. |
-| `make docker-run` | Builds the `runtime` stage and launches the interactive application shell. |
-| `make docker-build-dev` | Builds the development stage image (`c-dsa-suite:dev`). |
-| `make docker-build-runtime` | Builds the slim production stage image (`c-dsa-suite:slim`). |
+```bash
+docker build --target runtime -t dsa:slim .
+docker run -it --rm dsa:slim
+```
 
+#### Full Development Image (`dev` target)
+Includes `cmake`, `gcc`, `make`, `valgrind`, `gdb`, `libncurses-dev`, and the full source tree (runs `ctest` automatically during `docker build`):
+
+```bash
+docker build --target dev -t dsa:dev .
+docker run -it --rm dsa:dev
+```
+
+To run tests or Valgrind memory checks inside the `dev` container:
+
+```bash
+docker run --rm dsa:dev ctest --test-dir build --output-on-failure
+docker run --rm dsa:dev cmake --build build --target valgrind
+```
+
+> [!TIP]
+> You can switch the base image (`ubuntu:24.04` by default) via `--build-arg BASE_IMAGE=debian:stable-slim`.
 
 ### Multi-Stage Architecture
 
 The project uses a multi-stage `Dockerfile` to separate the build environment from the lightweight runtime image:
-- **Stage 1 (`dev`)**: A heavy development environment containing the full C build toolchain, `valgrind`, `gdb`, and the complete source repository.
+- **Stage 1 (`dev`)**: A heavy development environment containing the full C build toolchain (`cmake`, `gcc`, `make`), `valgrind`, `gdb`, and the complete source repository.
 - **Stage 2 (`runtime`)**: A minimal image packaging only the compiled binary and `libncurses6` runtime library (no source code or compiler).
 
 
@@ -433,7 +402,6 @@ This suite includes over **100+ interactive, memory-audited data structures and 
 | Utility Feature | Category | Description |
 | :--- | :--- | :--- |
 | **Memory Inspector & Profiler** | Memory Audit | Dynamic heap allocation tracking, pointer inspection, and leak detection. |
-| **State Serialization Engine** | Persistence | Binary payload serialization & deserialization for BST, AVL, and Graph structures. |
 | **Interactive Algorithm Finder** | Quick Search | Fast case-insensitive keyword search engine mapping all suite algorithms. |
 
 ---

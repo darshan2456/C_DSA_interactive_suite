@@ -45,9 +45,9 @@ typedef void WINDOW;
 #include "safe_input.h"
 #include "scll.h"
 #include "searching_algorithms.h"
-#include "serialization_demo.h"
 #include "sll.h"
 #include "sorting_algorithms_n2.h"
+#include "spatial_indexing_demo.h"
 #include "stack.h"
 #include "step_debugger.h"
 #include "string_algorithms.h"
@@ -58,9 +58,6 @@ typedef void WINDOW;
 void bloom_filter_demo(void);
 void count_min_sketch_demo(void);
 void hyperloglog_demo(void);
-void kd_tree_demo(void);
-void quadtree_demo(void);
-void rtree_demo(void);
 typedef void (*demo_fn)(void);
 
 // for non void return type demos
@@ -350,7 +347,6 @@ static Entry ENTRIES[] = {
     {"Stochastic Fuzz Testing", fuzzer_demo, 0, 0, 1},
     {"Empirical Big-O Verifier", bigo_verifier_demo, 0, 0, 1},
     {"Standalone File Exporter", file_exporter_demo, 0, 0, 1},
-    {"State Serialization Engine", serialization_demo, 0, 0, 1},
     {"System Settings (Animation Speed)", settings_menu_demo, 0, 0, 1},
 };
 

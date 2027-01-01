@@ -15,7 +15,7 @@ static int next_prime(int n)
         return 2;
     }
     int size = sizeof(PRIMES) / sizeof(PRIMES[0]);
-    for (int i = n + 1; i < size; i++)
+    for (int i = n < size - 1 ? n + 1 : size; i < size; i++)
     {
         if (PRIMES[i])
         {
@@ -35,74 +35,79 @@ static int next_prime(int n)
     return 1;
 }
 
-int hash_function(int value, int length_of_array)
+int hash_function(int value, int length_of_array, bool show_steps)
 {
     if (length_of_array <= 0)
     {
         return -1;
     }
     int next_prime_no = next_prime(length_of_array);
-    int hash = ((value + 1) * next_prime_no) % length_of_array;
+    long long incremented = (long long)value + 1;
+    long long product = incremented * next_prime_no;
+    int raw_hash = (int)(product % length_of_array);
+    int hash = raw_hash;
     if (hash < 0)
     {
         hash += length_of_array;
     }
+    if (show_steps)
+    {
+        printf("\n--- Hash Function Steps ---\n");
+        printf("  Input value (key)         : %d\n", value);
+        printf("  Table size (length)       : %d\n", length_of_array);
+        printf("  Hash multiplier           : %d\n", next_prime_no);
+        printf("  Step 1 (value + 1)        : %d + 1 = %lld\n", value, incremented);
+        printf("  Step 2 (multiply)        : %lld * %d = %lld\n", incremented, next_prime_no,
+               product);
+        printf("  Step 3 (modulo table size): %lld %% %d = %d\n", product, length_of_array,
+               raw_hash);
+        if (raw_hash < 0)
+        {
+            printf("  Step 4 (adjust negative)  : %d + %d = %d\n", raw_hash, length_of_array, hash);
+        }
+        printf("  Final hash index          : %d\n", hash);
+        printf("---------------------------\n");
+    }
     return hash;
 }
 
-bool linear_probing_insert(int arr[], int length_of_array, int value)
+bool linear_probing_insert(int arr[], int length_of_array, int value, bool show_steps)
 {
-    int hash_location = hash_function(value, length_of_array);
-    if (hash_location == -1)
-    {
+    if (arr == NULL || length_of_array <= 0 || value == HASH_EMPTY_SLOT)
         return false;
-    }
 
-    if (arr[hash_location] == HASH_EMPTY_SLOT)
+    int base = hash_function(value, length_of_array, false);
+    for (int i = 0; i < length_of_array; i++)
     {
-        arr[hash_location] = value; // inserting value at its hash location
-        return true;
-    }
-
-    bool array_full = false;
-
-    int start =
-        hash_location; // the modulo arithmetic for wrap-around logic, same as circular queue
-    do
-    {
-        hash_location = (hash_location + 1) % length_of_array;
-        if (hash_location == start)
+        int index = (int)(((long long)base + i) % length_of_array);
+        if (show_steps)
+            printf("  Probe %d: (%d + %d) %% %d = %d [%s]\n", i, base, i, length_of_array, index,
+                   arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
+        if (arr[index] == HASH_EMPTY_SLOT)
         {
-            array_full = true;
-            break;
+            arr[index] = value;
+            return true;
         }
-    } while (arr[hash_location] != HASH_EMPTY_SLOT);
-
-    if (array_full)
-        return false;
-
-    arr[hash_location] = value; // inserting value at its hash location
-    return true;
+    }
+    return false;
 }
 
-int linear_probing_search(int arr[], int length_of_array, int search_val)
+int linear_probing_search(int arr[], int length_of_array, int search_val, bool show_steps)
 {
-    int hash_location = hash_function(search_val, length_of_array);
-    if (hash_location == -1)
-    {
+    if (arr == NULL || length_of_array <= 0)
         return -1;
-    }
 
-    int start =
-        hash_location; // the modulo arithmetic for wrap-around logic, same as circular queue
-    do
+    int base = hash_function(search_val, length_of_array, false);
+    for (int i = 0; i < length_of_array; i++)
     {
-        if (arr[hash_location] == search_val)
-        {
-            return hash_location;
-        }
-        hash_location = (hash_location + 1) % length_of_array;
-    } while (hash_location != start && arr[hash_location] != HASH_EMPTY_SLOT);
-
-    return -1; // value not found
+        int index = (int)(((long long)base + i) % length_of_array);
+        if (show_steps)
+            printf("  Probe %d: (%d + %d) %% %d = %d [%s]\n", i, base, i, length_of_array, index,
+                   arr[index] == HASH_EMPTY_SLOT ? "empty" : "occupied");
+        if (arr[index] == search_val && arr[index] != HASH_EMPTY_SLOT)
+            return index;
+        if (arr[index] == HASH_EMPTY_SLOT)
+            break;
+    }
+    return -1;
 }

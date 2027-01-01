@@ -425,7 +425,7 @@ void run_hashing_fuzz(FuzzerState* fuzzer, int ops)
         int val = fuzzer_rand_int(fuzzer, -5000, 5000);
         int size = fuzzer_rand_int(fuzzer, 1, 500);
         fuzzer_log_op(fuzzer, "Hash value %d size %d", val, size);
-        int h = hash_function(val, size);
+        int h = hash_function(val, size, false);
         assert(h >= 0 && h < size);
     }
 }

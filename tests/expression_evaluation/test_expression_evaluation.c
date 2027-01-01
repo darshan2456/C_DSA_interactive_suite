@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 #include "../../src/expression_evaluation/expression.h"
+#include "safe_input.h"
 #include "stack.h"
 
 void test_isOperator()
@@ -99,12 +100,49 @@ void test_expression_advanced_edge_cases()
     printf("--> test_expression_advanced_edge_cases PASSED!\n");
 }
 
+// feeds one line to validate_infix_expr through stdin and returns its result
+static int validate_line(const char* line)
+{
+    const char* path = "infix_validator_input.txt";
+    FILE* fp = fopen(path, "w");
+    assert(fp != NULL);
+    fprintf(fp, "%s\n", line);
+    fclose(fp);
+
+    assert(freopen(path, "r", stdin) != NULL);
+    char buff[50];
+    int result = validate_infix_expr(buff, sizeof(buff), NULL);
+    remove(path);
+    return result;
+}
+
+void test_validate_infix_expr()
+{
+    printf("Running test_validate_infix_expr...\n");
+
+    const char* valid[] = {"A", "A+B", "1+2*3", "(A)", "((A+B))*C", "A+B-C*D/E+(F-G)"};
+    for (size_t i = 0; i < sizeof(valid) / sizeof(valid[0]); i++)
+    {
+        assert(validate_line(valid[i]) == 1);
+    }
+
+    const char* invalid[] = {"",     "A+",   "+A",   "AB", "+*", "A+*B", "()",    "A()", "(A+)",
+                             "(+A)", "A(B)", "(A)B", "(A", "A)", ")A(",  "A + B", "A^B"};
+    for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++)
+    {
+        assert(validate_line(invalid[i]) == 0);
+    }
+
+    printf("--> test_validate_infix_expr PASSED!\n");
+}
+
 int main()
 {
     test_isOperator();
     test_precedence();
     test_stack_operations();
     test_expression_advanced_edge_cases();
+    test_validate_infix_expr();
     printf("All Expression Helper Tests Passed! \n");
     return 0;
 }

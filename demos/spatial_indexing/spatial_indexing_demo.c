@@ -1,11 +1,8 @@
+#include "spatial_indexing_demo.h"
 #include "display_header.h"
 #include "safe_input.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-void kd_tree_demo(void);
-void quadtree_demo(void);
-void rtree_demo(void);
 
 void spatial_indexing_demo(void)
 {

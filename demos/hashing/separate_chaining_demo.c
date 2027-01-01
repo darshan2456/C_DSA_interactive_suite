@@ -54,6 +54,9 @@ void separate_chaining_demo(void)
                 continue;
             }
 
+            int bucket = hash_function(value, hash_table_size, true);
+            printf("  Bucket %d is %s; append the value to its chain.\n", bucket,
+                   table[bucket] == NULL ? "empty" : "occupied");
             if (!separate_chaining_insert(table, hash_table_size, value))
             {
                 printf("\nInvalid array length for hashing.\n");
