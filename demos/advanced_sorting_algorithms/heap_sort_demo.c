@@ -3,7 +3,6 @@
 #include "priority_queue.h"
 #include "safe_input.h"
 #include "sorting_visualizer.h"
-#include "telemetry.h"
 #include <stdio.h>
 #include <time.h>
 
