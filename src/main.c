@@ -36,6 +36,7 @@
 #include "serialization_demo.h"
 #include "sll.h"
 #include "sorting_algorithms_n2.h"
+#include "spatial_indexing_demo.h"
 #include "stack.h"
 #include "step_debugger.h"
 #include "string_algorithms.h"
@@ -43,7 +44,6 @@
 #include "tui.h"
 
 void probabilistic_ds_demo(void);
-void spatial_indexing_demo(void);
 
 void run_legacy_menu(void)
 {
