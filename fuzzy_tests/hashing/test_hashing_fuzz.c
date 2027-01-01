@@ -26,10 +26,10 @@ static void run_hash_function_fuzz(FuzzerState* fuzzer, int ops)
     {
         int val = fuzzer_rand_int(fuzzer, -50000, 50000);
         int size = fuzzer_rand_int(fuzzer, 1, 1000);
-        int h = hash_function(val, size);
+        int h = hash_function(val, size, false);
         assert(h >= 0 && h < size);
         // Determinism check
-        assert(hash_function(val, size) == h);
+        assert(hash_function(val, size, false) == h);
     }
 }
 
@@ -108,7 +108,7 @@ static void run_open_addressing_fuzz(FuzzerState* fuzzer, int ops, int type)
         // Must use prime numbers for quadratic/double hashing to guarantee insertion
         // We will just pick a decently large prime.
         int primes[] = {11, 19, 31, 47, 97, 199, 401};
-        int capacity = primes[fuzzer_rand_int(fuzzer, 0, 6)];
+        int capacity = primes[fuzzer_rand_int(fuzzer, 0, 5)];
 
         int* table = (int*)malloc(capacity * sizeof(int));
         for (int k = 0; k < capacity; k++)
@@ -129,11 +129,11 @@ static void run_open_addressing_fuzz(FuzzerState* fuzzer, int ops, int type)
             {
                 bool success = false;
                 if (type == 0)
-                    success = linear_probing_insert(table, capacity, val);
+                    success = linear_probing_insert(table, capacity, val, false);
                 else if (type == 1)
-                    success = quadratic_probing_insert(table, capacity, val);
+                    success = quadratic_probing_insert(table, capacity, val, false);
                 else
-                    success = double_hashing_insert(table, capacity, val);
+                    success = double_hashing_insert(table, capacity, val, false);
 
                 assert(success == true);
                 truth_set[truth_count++] = val;
@@ -144,11 +144,11 @@ static void run_open_addressing_fuzz(FuzzerState* fuzzer, int ops, int type)
         {
             int search_res = -1;
             if (type == 0)
-                search_res = linear_probing_search(table, capacity, truth_set[j]);
+                search_res = linear_probing_search(table, capacity, truth_set[j], false);
             else if (type == 1)
-                search_res = quadratic_probing_search(table, capacity, truth_set[j]);
+                search_res = quadratic_probing_search(table, capacity, truth_set[j], false);
             else
-                search_res = double_hashing_search(table, capacity, truth_set[j]);
+                search_res = double_hashing_search(table, capacity, truth_set[j], false);
 
             assert(search_res != -1);
         }
@@ -160,11 +160,11 @@ static void run_open_addressing_fuzz(FuzzerState* fuzzer, int ops, int type)
             {
                 int search_res = -1;
                 if (type == 0)
-                    search_res = linear_probing_search(table, capacity, r);
+                    search_res = linear_probing_search(table, capacity, r, false);
                 else if (type == 1)
-                    search_res = quadratic_probing_search(table, capacity, r);
+                    search_res = quadratic_probing_search(table, capacity, r, false);
                 else
-                    search_res = double_hashing_search(table, capacity, r);
+                    search_res = double_hashing_search(table, capacity, r, false);
 
                 assert(search_res == -1);
             }

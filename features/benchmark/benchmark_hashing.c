@@ -24,7 +24,7 @@ static void run_linear_probing(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int hash_loc = hash_function(val, n);
+        int hash_loc = hash_function(val, n, false);
         int start = hash_loc;
         while (table[hash_loc] != HASH_EMPTY_SLOT)
         {
@@ -42,7 +42,7 @@ static void run_linear_probing(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int hash_loc = hash_function(val, n);
+        int hash_loc = hash_function(val, n, false);
         int start = hash_loc;
         while (table[hash_loc] != HASH_EMPTY_SLOT)
         {
@@ -68,7 +68,7 @@ static void run_quadratic_probing(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int base = hash_function(val, n);
+        int base = hash_function(val, n, false);
         for (int j = 0; j < n; j++)
         {
             int hash_loc = (base + j * j) % n;
@@ -84,7 +84,7 @@ static void run_quadratic_probing(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int base = hash_function(val, n);
+        int base = hash_function(val, n, false);
         for (int j = 0; j < n; j++)
         {
             int hash_loc = (base + j * j) % n;
@@ -109,7 +109,7 @@ static void run_double_hashing(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int h1 = hash_function(val, n);
+        int h1 = hash_function(val, n, false);
         int h2 = 1;
         if (n > 1)
         {
@@ -131,7 +131,7 @@ static void run_double_hashing(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int h1 = hash_function(val, n);
+        int h1 = hash_function(val, n, false);
         int h2 = 1;
         if (n > 1)
         {
@@ -160,7 +160,7 @@ static void run_separate_chaining(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int hash_loc = hash_function(val, n);
+        int hash_loc = hash_function(val, n, false);
         HashNode* node = malloc(sizeof(HashNode));
         if (!node)
         {
@@ -186,7 +186,7 @@ static void run_separate_chaining(const int* keys, int m, int n)
     for (int i = 0; i < m; i++)
     {
         int val = keys[i];
-        int hash_loc = hash_function(val, n);
+        int hash_loc = hash_function(val, n, false);
         HashNode* curr = table[hash_loc];
         while (curr)
         {

@@ -37,7 +37,7 @@ void double_hashing_demo(void)
         while (1)
         {
             int value_status = safe_input_int(
-                &value, "\nenter a value between 0 and 1000 (enter '-1' to search elements):- ", 0,
+                &value, "\nenter a value between 1 and 1000 (enter '-1' to search elements):- ", 1,
                 1000);
 
             if (value_status == INPUT_EXIT_SIGNAL)
@@ -49,7 +49,8 @@ void double_hashing_demo(void)
                 continue;
             }
 
-            if (double_hashing_insert(arr, length_of_array, value))
+            hash_function(value, length_of_array, true);
+            if (double_hashing_insert(arr, length_of_array, value, true))
             {
                 print_array(arr, length_of_array);
             }
@@ -66,7 +67,7 @@ void double_hashing_demo(void)
             int search_val;
             int search_status = safe_input_int(
                 &search_val, "\nenter a value to search in the hash table (enter '-1' to exit):- ",
-                0, 1000);
+                1, 1000);
 
             if (search_status == INPUT_EXIT_SIGNAL)
             {
@@ -78,7 +79,8 @@ void double_hashing_demo(void)
                 continue;
             }
 
-            int found_index = double_hashing_search(arr, length_of_array, search_val);
+            hash_function(search_val, length_of_array, true);
+            int found_index = double_hashing_search(arr, length_of_array, search_val, true);
 
             if (found_index != -1)
             {
