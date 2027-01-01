@@ -45,7 +45,6 @@ typedef void WINDOW;
 #include "safe_input.h"
 #include "scll.h"
 #include "searching_algorithms.h"
-#include "serialization_demo.h"
 #include "sll.h"
 #include "sorting_algorithms_n2.h"
 #include "spatial_indexing_demo.h"
@@ -348,7 +347,6 @@ static Entry ENTRIES[] = {
     {"Stochastic Fuzz Testing", fuzzer_demo, 0, 0, 1},
     {"Empirical Big-O Verifier", bigo_verifier_demo, 0, 0, 1},
     {"Standalone File Exporter", file_exporter_demo, 0, 0, 1},
-    {"State Serialization Engine", serialization_demo, 0, 0, 1},
     {"System Settings (Animation Speed)", settings_menu_demo, 0, 0, 1},
 };
 
