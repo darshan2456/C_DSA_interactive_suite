@@ -195,41 +195,56 @@ The current build flow is:
 ```text
 Docker Container
       ↓
-   Makefile
+    CMake
       ↓
 GCC Compilation
       ↓
 dsa Executable
 ```
 
-The Docker image installs the required build tools and executes the project's Makefile, ensuring consistent builds across different operating systems.
+The Docker image installs the required build tools and executes CMake (`cmake` and `ctest`) to compile and test the project consistently across different operating systems.
 
-### Relationship Between Docker, Makefile, and CMake
+### Relationship Between Docker and CMake
 
 Each component serves a different purpose:
 
-- Docker provides a reproducible Linux build environment.
-- The Makefile defines the primary build workflow used by the project today.
-- CMakeLists.txt provides an alternative build system that can generate platform-specific build files while supporting testing and future expansion.
+- Docker provides a reproducible Ubuntu/Debian Linux build and runtime environment.
+- `CMakeLists.txt` is the project's build system, configuring `libdsa_lib.a`, the `dsa` executable, CTest unit/fuzz targets, formatting (`fmt`), and `valgrind` checks inside `build/`.
 
-These tools are complementary rather than competing solutions.
+### Docker Build & Run Commands
 
-### Docker Makefile Helper Commands
+The `Dockerfile` defines two build targets (`runtime` and `dev`). Because `dsa` is an interactive terminal application, pass `-it` to `docker run`.
 
-Helper targets have been added to the local `Makefile` to simplify building, running, and testing inside Docker:
+#### Slim Runtime Image (`runtime` target)
+Contains only the compiled `dsa` binary and the `libncurses6` runtime library:
 
-| Command | Description |
-| --- | --- |
-| `make docker-test` | Builds the `dev` stage and runs the complete unit test suite inside it. |
-| `make docker-run` | Builds the `runtime` stage and launches the interactive application shell. |
-| `make docker-build-dev` | Builds the development stage image (`c-dsa-suite:dev`). |
-| `make docker-build-runtime` | Builds the slim production stage image (`c-dsa-suite:slim`). |
+```bash
+docker build --target runtime -t dsa:slim .
+docker run -it --rm dsa:slim
+```
 
+#### Full Development Image (`dev` target)
+Includes `cmake`, `gcc`, `make`, `valgrind`, `gdb`, `libncurses-dev`, and the full source tree (runs `ctest` automatically during `docker build`):
+
+```bash
+docker build --target dev -t dsa:dev .
+docker run -it --rm dsa:dev
+```
+
+To run tests or Valgrind memory checks inside the `dev` container:
+
+```bash
+docker run --rm dsa:dev ctest --test-dir build --output-on-failure
+docker run --rm dsa:dev cmake --build build --target valgrind
+```
+
+> [!TIP]
+> You can switch the base image (`ubuntu:24.04` by default) via `--build-arg BASE_IMAGE=debian:stable-slim`.
 
 ### Multi-Stage Architecture
 
 The project uses a multi-stage `Dockerfile` to separate the build environment from the lightweight runtime image:
-- **Stage 1 (`dev`)**: A heavy development environment containing the full C build toolchain, `valgrind`, `gdb`, and the complete source repository.
+- **Stage 1 (`dev`)**: A heavy development environment containing the full C build toolchain (`cmake`, `gcc`, `make`), `valgrind`, `gdb`, and the complete source repository.
 - **Stage 2 (`runtime`)**: A minimal image packaging only the compiled binary and `libncurses6` runtime library (no source code or compiler).
 
 

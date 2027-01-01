@@ -28,9 +28,10 @@ FROM ${BASE_IMAGE} AS dev
 # Prevent interactive timezone/keyboard prompts from freezing the build
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Full build + debug toolchain: compiler, make, valgrind, gdb, ncurses headers
+# Full build + debug toolchain: compiler, cmake, make, valgrind, gdb, ncurses headers
 RUN apt-get update && apt-get install -y \
     build-essential \
+    cmake \
     gcc \
     make \
     valgrind \
