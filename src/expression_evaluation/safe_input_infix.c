@@ -37,33 +37,15 @@ int validate_infix_expr(char* buff, size_t size, const char* prompt)
         }
         size_t i = 0;
         int balance = 0;
+        int expect_operand = 1; // 1 = need an operand or '(', 0 = need an operator or ')'
 
         while (buff[i] != '\0')
         { // main while loop which does the infix expression validation
             char c = buff[i];
-            if (isalnum((unsigned char)c) || c == '(' || c == ')' || c == '+' || c == '-' ||
-                c == '*' || c == '/')
-            {
-                if (c == '(')
-                {
-                    balance++;
-                    i++;
-                    continue;
-                }
-                if (c == ')')
-                {
-                    balance--;
-                    if (balance < 0)
-                    {
-                        printf("\ninvalid: ')' before '('\n");
-                        return 0;
-                    }
-                    i++;
-                    continue;
-                }
-            }
+            int is_operand = isalnum((unsigned char)c) != 0;
+            int is_operator = c == '+' || c == '-' || c == '*' || c == '/';
 
-            else
+            if (!is_operand && !is_operator && c != '(' && c != ')')
             {
                 printf("\ninvalid character: %c\n", c);
                 printf(
@@ -74,8 +56,39 @@ int validate_infix_expr(char* buff, size_t size, const char* prompt)
 
                 return 0;
             }
+
+            // operands and '(' start a term, operators and ')' must follow one
+            int starts_term = is_operand || c == '(';
+            if (starts_term != expect_operand)
+            {
+                printf("\ninvalid: unexpected '%c' at position %zu\n", c, i + 1);
+                return 0;
+            }
+
+            if (c == '(')
+            {
+                balance++;
+            }
+            else if (c == ')')
+            {
+                balance--;
+                if (balance < 0)
+                {
+                    printf("\ninvalid: ')' before '('\n");
+                    return 0;
+                }
+            }
+            else
+            {
+                expect_operand = is_operator;
+            }
             i++;
         } // end of main while loop which performs validation
+        if (expect_operand)
+        {
+            printf("\ninvalid: expression is empty or incomplete\n");
+            return 0;
+        }
         if (balance != 0)
         {
             printf("\ninvalid: '(' without ')'\n");
