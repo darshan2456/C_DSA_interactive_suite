@@ -37,71 +37,26 @@ The codebase is structured as a reusable **DSA library**, with an interactive, c
 
 ## Build Instructions
 
-The project uses **CMake** as its build system
+The project uses **CMake** as its build system. Run the scripts from the repository root.
 
-### Requirements
+### Install dependencies
 
-(For debian users, you can run the shell script named `install.sh` from the project root and it will install all dependencies automatically, for other distro users, check the corresponding package name on your distro and install accordingly
-
-- CMake 
-- GCC (or a compatible C compiler)
-
-## TUI Requirements
-
-The Text User Interface (TUI) is built using the **Ncurses** library.
-
-### Ubuntu / Debian
-```bash
-sudo apt install libncurses5-dev libncursesw5-dev
-```
-### Fedora
-```bash
-sudo dnf install ncurses-devel
-```
-### Arch Linux
-```bash
-sudo pacman -S ncurses
-```
-
-### Build (CMake)
-
-To build the project with latest changes and run in one go, run the bash script named `run.sh` from the project root
-
-
-To execute all unit tests using CTest:
-```bash
-ctest --output-on-failure
-```
-
+`install.sh` installs the build and runtime dependencies with `apt` and supports Debian-based distributions only:
 
 ```bash
-make run 
+bash ./install.sh
 ```
-Builds only when necessary and launches the program.
 
+On other Linux distributions, install the required dependencies using your distribution's package manager or suitable alternatives. The installer uses `build-essential`, `cmake`, `valgrind`, `libncurses-dev`, and `clang-format`.
+
+### Build and run
+
+The scripts are not marked executable in the repository, so invoke them with `bash`. Create the `build` directory before running `run.sh`; the script pulls the latest changes, configures the CMake build there, and runs its generated `run` target. There is no checked-in root `Makefile`; CMake generates the build files inside `build/`.
 
 ```bash
-make test
+mkdir -p build
+bash ./run.sh
 ```
-Runs all tests and generates test binaries
-
-```bash
-make fmt
-```
-Organizes code style according to the standards defined in `.clang-format`
-
-```bash
-make valgrind
-```
-Runs Valgrind over test binaries to look for memory leaks / use after free errors
-
-
-### Clean
-
-```bash
-make clean
-```
-Removes executables and generated object/test binaries.
 
 
 ## Continuous Integration
