@@ -114,6 +114,23 @@ void test_time_travel_stepping(void)
     printf("test_time_travel_stepping passed.\n");
 }
 
+void test_long_event_wrapping(void)
+{
+    clear_recent_events();
+    algorithm_step_hook("Dijkstra (Binary): Extracted node 0 (distance 0)");
+    algorithm_step_hook("Dijkstra (Binary): Relaxed edge 0 -> 1 (new dist 4)");
+    algorithm_step_hook("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    algorithm_step_hook("");
+
+    char events[5][128];
+    int count = 0;
+    get_recent_events(events, &count);
+    assert(count == 4);
+
+    print_recent_events_card();
+    printf("test_long_event_wrapping passed.\n");
+}
+
 int main(void)
 {
     printf("Starting Step Debugger unit tests...\n");
@@ -121,6 +138,7 @@ int main(void)
     test_debugger_events();
     test_debugger_step_counting();
     test_time_travel_stepping();
+    test_long_event_wrapping();
     printf("All Step Debugger unit tests passed successfully!\n");
     return 0;
 }

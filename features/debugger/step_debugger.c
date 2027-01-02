@@ -256,6 +256,56 @@ void clear_recent_events(void)
     history_cursor = 0;
 }
 
+#define EVENT_CARD_MSG_WIDTH 44
+
+static void print_wrapped_event_row(int row_num, const char* msg)
+{
+    if (msg == NULL || msg[0] == '\0')
+    {
+        printf("│ %02d. %-44s │\n", row_num, "");
+        return;
+    }
+
+    size_t len = strlen(msg);
+    size_t offset = 0;
+
+    while (offset < len)
+    {
+        size_t remaining = len - offset;
+        size_t chunk = remaining;
+        size_t next_offset = len;
+
+        if (remaining > EVENT_CARD_MSG_WIDTH)
+        {
+            chunk = EVENT_CARD_MSG_WIDTH;
+            for (size_t k = EVENT_CARD_MSG_WIDTH; k > 0; k--)
+            {
+                if (msg[offset + k] == ' ')
+                {
+                    chunk = k;
+                    break;
+                }
+            }
+            next_offset = offset + chunk;
+            while (next_offset < len && msg[next_offset] == ' ')
+            {
+                next_offset++;
+            }
+        }
+
+        if (offset == 0)
+        {
+            printf("│ %02d. %-44.*s │\n", row_num, (int)chunk, msg + offset);
+        }
+        else
+        {
+            printf("│     %-44.*s │\n", (int)chunk, msg + offset);
+        }
+
+        offset = next_offset;
+    }
+}
+
 void print_recent_events_card(void)
 {
     printf("\n┌──────────────────────────────────────────────────┐\n");
@@ -265,11 +315,11 @@ void print_recent_events_card(void)
     {
         if (i < event_count)
         {
-            printf("│ %02d. %-44s │\n", i + 1, event_log[i]);
+            print_wrapped_event_row(i + 1, event_log[i]);
         }
         else
         {
-            printf("│ %02d. %-44s │\n", i + 1, "---");
+            print_wrapped_event_row(i + 1, "---");
         }
     }
     printf("└──────────────────────────────────────────────────┘\n");
