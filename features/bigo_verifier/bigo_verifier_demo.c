@@ -1,5 +1,6 @@
 #include "bigo_verifier.h"
 #include "display_header.h"
+#include "io_utility.h"
 #include "safe_input.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -63,5 +64,8 @@ void bigo_verifier_demo(void)
         }
 
         print_bigo_report(&report);
+        printf("\npress 'ENTER' to continue: ");
+        fflush(stdout);
+        press_enter_to_continue();
     }
 }
